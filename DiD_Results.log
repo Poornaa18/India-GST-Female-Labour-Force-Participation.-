@@ -1,0 +1,583 @@
+----------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\[user]\Documents\DiD_Results.log
+  log type:  text
+ opened on:  24 Jun 2026, 23:31:32
+
+. 
+. 
+. /*-----------------------------------------------------------------------------
+>    SECTION 1 — LOAD AND PREPARE DATA
+> -----------------------------------------------------------------------------*/
+. 
+. * Import your CSV (the Panel Data sheet saved as CSV)
+. import excel "India_FLFP_Panel_DiD.xlsx", sheet("Panel Data (DiD Ready)") cellrange(A4) firstrow clear
+(7 vars, 180 obs)
+
+. 
+. * Check what loaded correctly — always do this first
+. describe
+
+Contains data
+ Observations:           180                  
+    Variables:             7                  
+----------------------------------------------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------------------------------------------
+State           str17   %17s                  State
+PLFSYear        str7    %9s                   PLFS Year
+Post_GST0Pre1~t byte    %10.0g                Post_GST
+(0=Pre, 1=Post)
+FemaleLFPRage15 double  %10.0g                Female LFPR
+(%, age 15+)
+COVIDYearflag   byte    %10.0g                COVID Year
+(flag)
+Note            str43   %43s                  Note
+Source          str73   %73s                  Source
+----------------------------------------------------------------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. list in 1/5        // show first 5 rows
+
+     +----------------------------------------------------------------------------------------------------------+
+  1. |          State | PLFSYear | Post_G~t | Femal~15 | COVIDY~g |                                        Note |
+     | Andhra Pradesh |  2017-18 |        0 |     42.5 |        0 | Pre-GST baseline (GST introduced July 2017) |
+     |----------------------------------------------------------------------------------------------------------|
+     |                                                                                   Source                 |
+     |                PLFS Annual Report 2017-18, Table 16 (age 15+, usual status ps+ss), MoSPI                 |
+     +----------------------------------------------------------------------------------------------------------+
+
+     +----------------------------------------------------------------------------------------------------------+
+  2. |          State | PLFSYear | Post_G~t | Femal~15 | COVIDY~g |                                        Note |
+     | Andhra Pradesh |  2018-19 |        1 |     40.3 |        0 |                                             |
+     |----------------------------------------------------------------------------------------------------------|
+     |                                                                                   Source                 |
+     |                PLFS Annual Report 2018-19, Table 16 (age 15+, usual status ps+ss), MoSPI                 |
+     +----------------------------------------------------------------------------------------------------------+
+
+     +----------------------------------------------------------------------------------------------------------+
+  3. |          State | PLFSYear | Post_G~t | Femal~15 | COVIDY~g |                                        Note |
+     | Andhra Pradesh |  2019-20 |        1 |     39.2 |        0 |                                             |
+     |----------------------------------------------------------------------------------------------------------|
+     |                                                                                   Source                 |
+     |                PLFS Annual Report 2019-20, Table 16 (age 15+, usual status ps+ss), MoSPI                 |
+     +----------------------------------------------------------------------------------------------------------+
+
+     +----------------------------------------------------------------------------------------------------------+
+  4. |          State | PLFSYear | Post_G~t | Femal~15 | COVIDY~g |                                        Note |
+     | Andhra Pradesh |  2020-21 |        1 |     36.1 |        1 |         COVID year — interpret with caution |
+     |----------------------------------------------------------------------------------------------------------|
+     |                                                                                   Source                 |
+     |                PLFS Annual Report 2020-21, Table 16 (age 15+, usual status ps+ss), MoSPI                 |
+     +----------------------------------------------------------------------------------------------------------+
+
+     +----------------------------------------------------------------------------------------------------------+
+  5. |          State | PLFSYear | Post_G~t | Femal~15 | COVIDY~g |                                        Note |
+     | Andhra Pradesh |  2021-22 |        1 |     43.3 |        0 |                                             |
+     |----------------------------------------------------------------------------------------------------------|
+     |                                                                                   Source                 |
+     |                PLFS Annual Report 2021-22, Table 16 (age 15+, usual status ps+ss), MoSPI                 |
+     +----------------------------------------------------------------------------------------------------------+
+
+. 
+. * Rename columns to short Stata-friendly names
+. * (adjust these names if your column headers are different)
+. rename State                state
+
+. rename PLFSYear             year_str
+
+. rename Post_GST             post
+
+. rename FemaleLFPR           flfp
+
+. rename COVIDYear            covid
+
+. rename TreatmentIntensity   treat
+variable TreatmentIntensity not found
+r(111);
+
+end of do-file
+
+r(111);
+
+. describe
+
+Contains data
+ Observations:           180                  
+    Variables:             7                  
+----------------------------------------------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------------------------------------------
+state           str17   %17s                  State
+year_str        str7    %9s                   PLFS Year
+post            byte    %10.0g                Post_GST
+(0=Pre, 1=Post)
+flfp            double  %10.0g                Female LFPR
+(%, age 15+)
+covid           byte    %10.0g                COVID Year
+(flag)
+Note            str43   %43s                  Note
+Source          str73   %73s                  Source
+----------------------------------------------------------------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. import excel "India_FLFP_Panel_DiD.xlsx", sheet("Panel Data (DiD Ready)") firstrow clear
+(7 vars, 183 obs)
+
+. describe
+
+Contains data
+ Observations:           183                  
+    Variables:             7                  
+----------------------------------------------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------------------------------------------
+IndiaStateLev~R str128  %128s                 India State-Level Female LFPR — Panel Dataset for DiD Analysis
+B               str9    %9s                   
+C               str24   %24s                  
+D               str24   %24s                  
+E               str17   %17s                  
+F               str43   %43s                  
+G               str73   %73s                  
+----------------------------------------------------------------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. import excel "India_FLFP_Panel_DiD.xlsx", sheet("Panel Data (DiD Ready)") cellrange(A4:I184) firstrow clear
+invalid column range in option cellrange();
+    The lower right column is right of the data area in the worksheet.
+r(198);
+
+. import excel "India_FLFP_Panel_DiD.xlsx", sheet("Panel Data (DiD Ready)") cellrange(A4:I184) firstrow clear
+invalid column range in option cellrange();
+    The lower right column is right of the data area in the worksheet.
+r(198);
+
+. import excel "India_FLFP_Panel_DiD.xlsx", sheet("Panel Data (DiD Ready)") cellrange(A4:I184) firstrow clear
+invalid column range in option cellrange();
+    The lower right column is right of the data area in the worksheet.
+r(198);
+
+. import excel "India_FLFP_Panel_DiD.xlsx", sheet("Panel Data (DiD Ready)") cellrange(A4:G184) firstrow clear
+(7 vars, 180 obs)
+
+. describe
+
+Contains data
+ Observations:           180                  
+    Variables:             7                  
+----------------------------------------------------------------------------------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+----------------------------------------------------------------------------------------------------------------------------------------
+State           str17   %17s                  State
+PLFSYear        str7    %9s                   PLFS Year
+Post_GST0Pre1~t byte    %10.0g                Post_GST
+(0=Pre, 1=Post)
+FemaleLFPRage15 double  %10.0g                Female LFPR
+(%, age 15+)
+COVIDYearflag   byte    %10.0g                COVID Year
+(flag)
+Note            str43   %43s                  Note
+Source          str73   %73s                  Source
+----------------------------------------------------------------------------------------------------------------------------------------
+Sorted by: 
+     Note: Dataset has changed since last saved.
+
+. rename State state
+
+. rename PLFSYear year_str
+
+. rename Post_GSTOPre1~t post
+variable Post_GSTOPre1~t not found
+r(111);
+
+. rename Post_GST0Pre1t post
+variable Post_GST0Pre1t not found
+r(111);
+
+. ds
+state         year_str      Post_GST0P~t  FemaleLFP~15  COVIDYearf~g  Note          Source
+
+. rename Post_GST0~t post
+
+. rename FemaleLFP~15 flfp
+
+. rename COVIDYearf~g covid
+
+. gen treat = .
+(180 missing values generated)
+
+. 
+. replace treat = 74.0 if state == "Andhra Pradesh"
+(6 real changes made)
+
+. 
+. replace treat = 34.6 if state == "Arunachal Pradesh"
+(6 real changes made)
+
+. 
+. replace treat = 75.9 if state == "Assam"
+(6 real changes made)
+
+. 
+. replace treat = 43.5 if state == "Bihar"
+(6 real changes made)
+
+. 
+. replace treat = 53.8 if state == "Chhattisgarh"
+(6 real changes made)
+
+. 
+. replace treat = 67.0 if state == "Delhi"
+(6 real changes made)
+
+. 
+. replace treat = 52.0 if state == "Goa"
+(6 real changes made)
+
+. 
+. replace treat = 70.6 if state == "Gujarat"
+(6 real changes made)
+
+. 
+. replace treat = 70.8 if state == "Haryana"
+(6 real changes made)
+
+. 
+. replace treat = 61.8 if state == "Himachal Pradesh"
+(6 real changes made)
+
+. 
+. replace treat = 74.4 if state == "Jammu & Kashmir"
+(6 real changes made)
+
+. 
+. replace treat = 74.9 if state == "Jharkhand"
+(6 real changes made)
+
+. 
+. replace treat = 54.6 if state == "Karnataka"
+(6 real changes made)
+
+. 
+. replace treat = 78.4 if state == "Kerala"
+(6 real changes made)
+
+. 
+. replace treat = 48.1 if state == "Madhya Pradesh"
+(6 real changes made)
+
+. 
+. replace treat = 57.2 if state == "Maharashtra"
+(6 real changes made)
+
+. 
+. replace treat = 84.7 if state == "Manipur"
+(6 real changes made)
+
+. 
+. replace treat = 74.1 if state == "Meghalaya"
+(6 real changes made)
+
+. 
+. replace treat = 69.0 if state == "Mizoram"
+(6 real changes made)
+
+. 
+. replace treat = 76.8 if state == "Nagaland"
+(6 real changes made)
+
+. 
+. replace treat = 58.3 if state == "Odisha"
+(6 real changes made)
+
+. 
+. replace treat = 59.5 if state == "Punjab"
+(6 real changes made)
+
+. 
+. replace treat = 64.1 if state == "Rajasthan"
+(6 real changes made)
+
+. 
+. replace treat = 55.3 if state == "Sikkim"
+(6 real changes made)
+
+. 
+. replace treat = 71.6 if state == "Tamil Nadu"
+(6 real changes made)
+
+. 
+. replace treat = 76.6 if state == "Telangana"
+(6 real changes made)
+
+. 
+. replace treat = 79.0 if state == "Tripura"
+(6 real changes made)
+
+. 
+. replace treat = 57.2 if state == "Uttar Pradesh"
+(6 real changes made)
+
+. 
+. replace treat = 63.9 if state == "Uttarakhand"
+(6 real changes made)
+
+. 
+. replace treat = 62.6 if state == "West Bengal"
+(6 real changes made)
+
+. gen treat_bin = (treat >= 62.5)
+
+. gen year = 2017 if year_str == "2017-18"
+(150 missing values generated)
+
+. 
+. replace year = 2018 if year_str == "2018-19"
+(30 real changes made)
+
+. 
+. replace year = 2019 if year_str == "2019-20"
+(30 real changes made)
+
+. 
+. replace year = 2020 if year_str == "2020-21"
+(30 real changes made)
+
+. 
+. replace year = 2021 if year_str == "2021-22"
+(30 real changes made)
+
+. 
+. replace year = 2022 if year_str == "2022-23"
+(30 real changes made)
+
+. encode state, gen(state_id)
+
+. 
+. xtset state_id year
+
+Panel variable: state_id (strongly balanced)
+ Time variable: year, 2017 to 2022
+         Delta: 1 unit
+
+. reghdfe flfp c.treat##i.post, absorb(state_id year) vce(cluster state_id)
+reghdfe requires the ftools package, which is not installed
+    - install from SSC (stable version)
+    - install from Github (latest version)
+after installing; run ftools, compile
+(error occurred while loading reghdfe.ado)
+r(9);
+
+. ssc install ftools
+checking ftools consistency and verifying not already installed...
+installing into C:\Users\[user]\ado\plus\...
+installation complete.
+
+. ftools, compile
+(compiling lftools.mlib for Stata 18)
+(library saved in C:\Users\[user]\ado\plus/l/lftools.mlib)
+
+. reghdfe flfp c.treat##i.post, absorb(state_id year) vce(cluster state_id)
+reghdfe requires uses the require package to maintain its dependencies; please install it:
+ - install from SSC
+ - install from GitHub
+r(9);
+
+. ssc install require
+checking require consistency and verifying not already installed...
+installing into C:\Users\[user]\ado\plus\...
+installation complete.
+
+. reghdfe flfp c.treat##i.post, absorb(state_id year) vce(cluster state_id)
+(MWFE estimator converged in 2 iterations)
+note: treat is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+note: 1bn.post is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =        180
+Absorbing 2 HDFE groups                           F(   1,     29) =       0.16
+Statistics robust to heteroskedasticity           Prob > F        =     0.6955
+                                                  R-squared       =     0.8871
+                                                  Adj R-squared   =     0.8597
+                                                  Within R-sq.    =     0.0019
+Number of clusters (state_id) =         30        Root MSE        =     5.1964
+
+                              (Std. err. adjusted for 30 clusters in state_id)
+------------------------------------------------------------------------------
+             |               Robust
+        flfp | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       treat |          0  (omitted)
+      1.post |          0  (omitted)
+             |
+post#c.treat |
+          1  |   .0471498   .1192818     0.40   0.696    -.1968089    .2911084
+             |
+       _cons |   30.36519   6.442211     4.71   0.000     17.18938    43.54099
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    state_id |        30          30           0    *|
+        year |         6           1           5     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. reghdfe flfp c.treat##i.post if covid == 0, absorb(state_id year) vce(cluster state_id)
+(MWFE estimator converged in 2 iterations)
+note: treat is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+note: 1bn.post is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =        150
+Absorbing 2 HDFE groups                           F(   1,     29) =       0.03
+Statistics robust to heteroskedasticity           Prob > F        =     0.8645
+                                                  R-squared       =     0.8904
+                                                  Adj R-squared   =     0.8581
+                                                  Within R-sq.    =     0.0004
+Number of clusters (state_id) =         30        Root MSE        =     5.3221
+
+                              (Std. err. adjusted for 30 clusters in state_id)
+------------------------------------------------------------------------------
+             |               Robust
+        flfp | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       treat |          0  (omitted)
+      1.post |          0  (omitted)
+             |
+post#c.treat |
+          1  |   .0208853   .1213426     0.17   0.865    -.2272882    .2690587
+             |
+       _cons |   31.84847    6.29137     5.06   0.000     18.98118    44.71577
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    state_id |        30          30           0    *|
+        year |         5           1           4     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. reghdfe flfp c.treat##i.post if covid == 0, absorb(state_id year) vce(cluster state_id)
+(MWFE estimator converged in 2 iterations)
+note: treat is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+note: 1bn.post is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =        150
+Absorbing 2 HDFE groups                           F(   1,     29) =       0.03
+Statistics robust to heteroskedasticity           Prob > F        =     0.8645
+                                                  R-squared       =     0.8904
+                                                  Adj R-squared   =     0.8581
+                                                  Within R-sq.    =     0.0004
+Number of clusters (state_id) =         30        Root MSE        =     5.3221
+
+                              (Std. err. adjusted for 30 clusters in state_id)
+------------------------------------------------------------------------------
+             |               Robust
+        flfp | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       treat |          0  (omitted)
+      1.post |          0  (omitted)
+             |
+post#c.treat |
+          1  |   .0208853   .1213426     0.17   0.865    -.2272882    .2690587
+             |
+       _cons |   31.84847    6.29137     5.06   0.000     18.98118    44.71577
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    state_id |        30          30           0    *|
+        year |         5           1           4     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. reghdfe flfp c.treat_bin##i.post, absorb(state_id year) vce(cluster state_id)
+(MWFE estimator converged in 2 iterations)
+note: treat_bin is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+note: 1bn.post is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =        180
+Absorbing 2 HDFE groups                           F(   1,     29) =       0.17
+Statistics robust to heteroskedasticity           Prob > F        =     0.6851
+                                                  R-squared       =     0.8871
+                                                  Adj R-squared   =     0.8596
+                                                  Within R-sq.    =     0.0016
+Number of clusters (state_id) =         30        Root MSE        =     5.1973
+
+                                  (Std. err. adjusted for 30 clusters in state_id)
+----------------------------------------------------------------------------------
+                 |               Robust
+            flfp | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-----------------+----------------------------------------------------------------
+       treat_bin |          0  (omitted)
+          1.post |          0  (omitted)
+                 |
+post#c.treat_bin |
+              1  |   1.016111   2.480256     0.41   0.685    -4.056582    6.088805
+                 |
+           _cons |   32.40361   1.240128    26.13   0.000     29.86726    34.93996
+----------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    state_id |        30          30           0    *|
+        year |         6           1           5     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. reghdfe flfp c.treat##i.post if year == 2017 | year == 2018, absorb(state_id year) vce(cluster state_id)
+(MWFE estimator converged in 2 iterations)
+note: treat is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+note: 1bn.post is probably collinear with the fixed effects (all partialled-out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =         60
+Absorbing 2 HDFE groups                           F(   1,     29) =       3.03
+Statistics robust to heteroskedasticity           Prob > F        =     0.0925
+                                                  R-squared       =     0.9873
+                                                  Adj R-squared   =     0.9732
+                                                  Within R-sq.    =     0.0792
+Number of clusters (state_id) =         30        Root MSE        =     2.0423
+
+                              (Std. err. adjusted for 30 clusters in state_id)
+------------------------------------------------------------------------------
+             |               Robust
+        flfp | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       treat |          0  (omitted)
+      1.post |          0  (omitted)
+             |
+post#c.treat |
+          1  |   .0707279   .0406471     1.74   0.092    -.0124047    .1538605
+             |
+       _cons |    24.5264   1.317168    18.62   0.000     21.83248    27.22031
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    state_id |        30          30           0    *|
+        year |         2           1           1     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\[user]\Documents\DiD_Results.log
+  log type:  text
+ closed on:  24 Jun 2026, 23:52:43
+----------------------------------------------------------------------------------------------------------------------------------------
